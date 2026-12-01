@@ -1,7 +1,7 @@
-// 生成 Toolula Tidy 的图标: 变色龙面前, 乱飞的彩色方块被收拾成整齐的方阵.
+// 生成 Toolula Trim 的图标: 变色龙面前, 乱飞的彩色方块被收拾成整齐的方阵.
 // 用法: swift scripts/make_icon.swift Resources/icon_source.png Resources
 //   icon_source.png 里只取变色龙的形状 (上半部分), 颜色、背景、方块和文字都在这里画.
-//   生成 Resources/toolula_tidy_icon.png, 再用 iconutil 做成 AppIcon.icns (见 README)
+//   生成 Resources/toolula_trim_icon.png, 再用 iconutil 做成 AppIcon.icns (见 README)
 import AppKit
 let src = NSBitmapImageRep(data: try! Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])))!
 let out = CommandLine.arguments[2]
@@ -76,12 +76,16 @@ func save(_ c: CGContext, _ name: String) {
 let pink = cg(255, 105, 140)
 let navyTop = cg(23, 33, 52), navyBottom = cg(9, 14, 25)
 
-// 从乱到整齐
-let c = canvas { c in vgrad(c, navyTop, navyBottom); glow(c, CGPoint(x: 410, y: 450), 400, cg(60, 130, 200, 0.35)) }
-// 变色龙 + 方块整组的左右位置 (让整组在图标里居中)
+// 从乱到整齐 (不带文字: 整组放大一点, 在图标里上下左右居中)
+let c = canvas { c in vgrad(c, navyTop, navyBottom) }
+let groupCenter = CGPoint(x: 511, y: 426)   // 变色龙 + 方块整组原来的中心
+let groupScale: CGFloat = 1.16
+c.saveGState()
+c.translateBy(x: 512, y: 512); c.scaleBy(x: groupScale, y: groupScale); c.translateBy(x: -groupCenter.x, y: -groupCenter.y)
+glow(c, CGPoint(x: 410, y: 450), 400, cg(60, 130, 200, 0.35))
 let dx: CGFloat = -44
 drawCham(c, blueCham, dst: CGPoint(x: 445 + dx, y: 448), scale: 0.92)
-// 乱: 五颜六色、东倒西歪 (都在圆角里面, 不贴边)
+// 乱: 五颜六色、东倒西歪
 let messy: [(CGFloat, CGFloat, CGFloat, CGFloat, CGColor)] = [
     (768, 205, 44, 0.55, cg(255, 105, 140)), (838, 228, 32, -0.5, cg(255, 190, 80)),
     (792, 282, 34, 0.95, cg(160, 125, 255)), (852, 300, 22, 0.3, cg(255, 105, 140))]
@@ -91,5 +95,5 @@ for j in 0..<3 { for i in 0..<2 {
     let t = CGFloat(i + j) / 3
     box(c, CGPoint(x: 776 + dx + CGFloat(i) * 60, y: 400 + CGFloat(j) * 60), 48, 0, cg(115 - 40 * t, 225 - 70 * t, 245 + 10 * t))
 } }
-text(c, "Tidy", size: 182, centerX: 512, baseline: 860, colors: [cg(120, 225, 245), cg(80, 150, 255)])
-save(c, "toolula_tidy_icon.png")
+c.restoreGState()
+save(c, "toolula_trim_icon.png")

@@ -54,7 +54,7 @@ struct RootView: View {
         .sheet(isPresented: $store.showFailures) { FailureSheet() }
         .toolbar {
         }
-        .navigationTitle("Toolula Tidy")
+        .navigationTitle("Toolula Trim")
         .navigationSubtitle(subtitle)
         .confirmationDialog(L("确认清理？"), isPresented: Binding(get: { store.pendingClean != nil },
                                                           set: { if !$0 { store.pendingClean = nil } }),

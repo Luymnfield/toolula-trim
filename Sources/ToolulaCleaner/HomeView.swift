@@ -32,7 +32,7 @@ struct HomeView: View {
         HStack(alignment: .center, spacing: 22) {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 96, height: 96)
             VStack(alignment: .leading, spacing: 6) {
-                Text("Toolula Tidy").font(.system(size: 34, weight: .bold))
+                Text("Toolula Trim").font(.system(size: 34, weight: .bold))
                 Text(L("先扫描给你看，确认了才清理，默认移到废纸篓")).foregroundStyle(.secondary)
                 HStack(spacing: 6) {
                     Circle().fill(store.isScanning ? Color.orange : Color.green).frame(width: 8, height: 8)
