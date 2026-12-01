@@ -42,6 +42,14 @@ It scans first and shows you everything; nothing is removed until you confirm. I
 
 Builds a universal app (Apple silicon + Intel) by default; `FAST=1 ./build_app.sh` builds only for this Mac's chip, which is quicker. The version number lives in the `VERSION` file.
 
+## Release
+
+```bash
+./scripts/release.sh 1.2.0
+```
+
+Runs the tests, builds the universal DMG, updates the version in the installation guide and prints it to PDF again, tags the release and publishes it on GitHub. It then updates the download data (version, size, SHA-256, link) of toolula.com/apps/trim in the website repository, the same way Toolula PDF does; the website also syncs once a day. Add `--notes "…"` for your own release notes or `--no-site` to leave the website alone.
+
 ## Download
 
 Download the DMG from [Releases](../../releases), open it and drag Toolula Trim into Applications.
