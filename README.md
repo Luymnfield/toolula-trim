@@ -1,4 +1,5 @@
-# Toolula Trim
+# Toolula Trim 
+https://toolula.com/
 
 A safe, fast cleaner for macOS (native SwiftUI app, macOS 14+).
 It scans first and shows you everything; nothing is removed until you confirm. Items go to the Trash by default and every clean-up can be undone.
