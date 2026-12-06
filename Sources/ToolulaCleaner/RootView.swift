@@ -269,6 +269,10 @@ struct SettingsMenu: View {
             } label: {
                 Label(L("系统设置"), systemImage: "switch.2")
             }
+            Divider()
+            Button { NSWorkspace.shared.open(Toolula.website) } label: {
+                Label(L("Toolula 官网"), systemImage: "safari")
+            }
         } label: {
             Image(systemName: "gearshape")
                 .font(.system(size: 17))

@@ -130,6 +130,9 @@ struct ToolulaCleanerApp: App {
         .windowToolbarStyle(.unified)
         .commands {
             CommandGroup(replacing: .newItem) {}
+            CommandGroup(replacing: .help) {
+                Button(L("Toolula 官网")) { NSWorkspace.shared.open(Toolula.website) }
+            }
             CommandMenu(L("清理")) {
                 Button(L("全面扫描")) { store.scan(CategoryKind.full) }.keyboardShortcut("r")
                 Button(L("清理所选")) { store.requestClean(CategoryKind.allCases) }.keyboardShortcut(.delete, modifiers: .command)
@@ -178,6 +181,11 @@ enum MainWindow {
                 .onAppear { MainWindow.open = { openWindow(id: MainWindow.id) } }
         }
     }
+}
+
+enum Toolula {
+    /// 官网
+    static let website = URL(string: "https://toolula.com/")!
 }
 
 /// Toolula 的品牌绿 (取自变色龙 logo)

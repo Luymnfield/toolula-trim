@@ -34,6 +34,15 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Toolula Trim").font(.system(size: 34, weight: .bold))
                 Text(L("先扫描给你看，确认了才清理，默认移到废纸篓")).foregroundStyle(.secondary)
+                Link(destination: Toolula.website) {
+                    HStack(spacing: 4) {
+                        Text(verbatim: "toolula.com")
+                        Image(systemName: "arrow.up.right").font(.caption2)
+                    }
+                }
+                .font(.callout)
+                .help(L("Toolula 官网"))
+                .accessibilityIdentifier("home-website")
                 HStack(spacing: 6) {
                     Circle().fill(store.isScanning ? Color.orange : Color.green).frame(width: 8, height: 8)
                     Group {

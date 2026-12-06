@@ -450,6 +450,17 @@
   "pt": "Arquivos compilados do Swift",
   "ru": "Результаты сборки Swift"
  },
+ "Toolula 官网": {
+  "en": "Toolula Website",
+  "zh-Hant": "Toolula 官網",
+  "ja": "Toolula 公式サイト",
+  "ko": "Toolula 웹사이트",
+  "de": "Toolula-Website",
+  "fr": "Site web de Toolula",
+  "es": "Sitio web de Toolula",
+  "pt": "Site da Toolula",
+  "ru": "Сайт Toolula"
+ },
  "Windows 上的「释放内存」在 Mac 上没有意义，甚至有害：": {
   "en": "The “free up memory” trick from Windows is pointless on a Mac, even harmful:",
   "zh-Hant": "Windows 上的「釋放記憶體」在 Mac 上沒有意義，甚至有害：",
