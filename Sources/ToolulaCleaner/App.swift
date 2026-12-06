@@ -3,6 +3,7 @@ import SwiftUI
 
 @main
 struct ToolulaCleanerApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var store = CleanerStore()
     @StateObject private var uninstall = UninstallStore()
     @StateObject private var duplicates = DuplicateStore()
@@ -78,7 +79,7 @@ struct ToolulaCleanerApp: App {
     }
 
     var body: some Scene {
-        WindowGroup {
+        WindowGroup(id: MainWindow.id) {
             RootView()
                 .id(language)
                 .environment(\.locale, Locale(identifier: AppLanguage.resolved))
@@ -89,7 +90,11 @@ struct ToolulaCleanerApp: App {
                 .environmentObject(diskMap)
                 .frame(minWidth: 980, minHeight: 560)
                 .background(WindowAccessor { WindowSetup.apply(to: $0) })
+                .background(MainWindow.Registrar())
                 .onAppear {
+                    // 关掉窗口后再从 Dock 打开, 窗口会重新创建: 下面这些只做一次 (扫描结果都还在)
+                    guard !MainWindow.didSetUp else { return }
+                    MainWindow.didSetUp = true
                     AppAppearance.apply(.current)
                     uninstall.cleaner = store
                     duplicates.cleaner = store
@@ -129,6 +134,48 @@ struct ToolulaCleanerApp: App {
                 Button(L("全面扫描")) { store.scan(CategoryKind.full) }.keyboardShortcut("r")
                 Button(L("清理所选")) { store.requestClean(CategoryKind.allCases) }.keyboardShortcut(.delete, modifiers: .command)
             }
+        }
+    }
+}
+
+// MARK: - 关掉窗口后点 Dock 图标重新打开
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    /// 点 Dock 图标 (或在访达里再打开一次) 时, 没有可见窗口就把主窗口找回来
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if flag { return true }
+        return !MainWindow.show()
+    }
+}
+
+enum MainWindow {
+    static let id = "main"
+    static var didSetUp = false
+    /// SwiftUI 打开新窗口的方法, 由窗口里的视图交过来
+    static var open: (() -> Void)?
+
+    /// 已经有主窗口 (最小化 / 隐藏) 就把它拿到前面; 窗口被关掉了就新开一个
+    @discardableResult
+    static func show() -> Bool {
+        NSApp.unhide(nil)
+        if let w = NSApp.windows.first(where: { $0.canBecomeMain && !($0 is NSPanel) && ($0.isMiniaturized || !$0.isVisible) && $0.contentView != nil && $0.identifier?.rawValue.hasPrefix(id) == true }) {
+            if w.isMiniaturized { w.deminiaturize(nil) }
+            w.makeKeyAndOrderFront(nil)
+            NSApp.activate()
+            return true
+        }
+        guard let open else { return false }
+        open()
+        NSApp.activate()
+        return true
+    }
+
+    /// 放在窗口里, 把 openWindow 交给 MainWindow
+    struct Registrar: View {
+        @Environment(\.openWindow) private var openWindow
+        var body: some View {
+            Color.clear.frame(width: 0, height: 0)
+                .onAppear { MainWindow.open = { openWindow(id: MainWindow.id) } }
         }
     }
 }

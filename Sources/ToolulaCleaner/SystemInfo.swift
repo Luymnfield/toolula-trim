@@ -140,6 +140,7 @@ final class SystemInfo: ObservableObject {
     }
 
     func start() {
+        guard timer == nil else { return }
         loadHardware()
         updateMemory()
         updateDisks()
