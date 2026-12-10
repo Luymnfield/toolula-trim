@@ -63,6 +63,10 @@ struct ToolulaCleanerApp: App {
             print(String(format: "已删除应用残留: %d 项, %@, %.2fs", o.count, Scanner.bytes(o.reduce(0) { $0 + $1.size }), Date().timeIntervalSince(t)))
             for i in o.prefix(12) { print("      \(i.name)  \(i.detail)  \(Scanner.bytes(i.size))") }
             t = Date()
+            let cp = AppCopies.find()
+            print(String(format: "重复的应用: %d 组, %.2fs", cp.count, Date().timeIntervalSince(t)))
+            for g in cp { print("      \(g.name): " + g.copies.map { "\($0.selected ? "☑" : "☐") \(Scanner.short($0.url))\($0.inBuildFolder ? " [编译]" : "")\($0.running ? " [运行中]" : "")" }.joined(separator: " | ")) }
+            t = Date()
             let d = Duplicates.find(minSize: 1_000_000)
             print(String(format: "重复文件: %d 组, 可腾出 %@, %.2fs", d.count, Scanner.bytes(d.reduce(0) { $0 + $1.wasted }), Date().timeIntervalSince(t)))
             for g in d.prefix(5) { print("      \(g.files.count) × \(Scanner.bytes(g.size))  \(g.files.map { Scanner.short($0.url) }.joined(separator: " | "))") }
@@ -107,6 +111,7 @@ struct ToolulaCleanerApp: App {
                     if let i = CommandLine.arguments.firstIndex(of: "--section"), i + 1 < CommandLine.arguments.count,
                        let arg = Optional(CommandLine.arguments[i + 1]) {
                         if arg == "uninstall" { store.section = .uninstall }
+                        else if arg == "appCopies" { store.section = .uninstall; uninstall.tab = .copies }
                         else if arg == "memory" { store.section = .memory }
                         else if arg == "startup" { store.section = .startup }
                         else if arg == "duplicates" { store.section = .duplicates }

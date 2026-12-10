@@ -70,12 +70,34 @@ final class UninstallerTests: FakeHomeTestCase {
         XCTAssertTrue(Uninstaller.allowed(ok, isApp: true))
         let nested = try app("Applications/Vendor/Tool2.app", bundleID: "com.example.tool2")
         XCTAssertTrue(Uninstaller.allowed(nested, isApp: true))
-        let deep = try app("Applications/A/B/Deep.app", bundleID: "com.example.deep")
-        XCTAssertFalse(Uninstaller.allowed(deep, isApp: true))
+        let deep = try app("Applications/A/B/C/Deep.app", bundleID: "com.example.deep")
+        XCTAssertTrue(Uninstaller.allowed(deep, isApp: true), "Adobe 那种 文件夹/文件夹/xxx.app")
+        let tooDeep = try app("Applications/A/B/C/D/Deep.app", bundleID: "com.example.deep2")
+        XCTAssertFalse(Uninstaller.allowed(tooDeep, isApp: true))
+        let desk = try app("Desktop/Loose.app", bundleID: "com.example.loose")
+        XCTAssertTrue(Uninstaller.allowed(desk, isApp: true), "桌面上的应用")
+        let deskDeep = try app("Desktop/a/b/Loose2.app", bundleID: "com.example.loose2")
+        XCTAssertFalse(Uninstaller.allowed(deskDeep, isApp: true))
         let elsewhere = try app("Documents/Copy.app", bundleID: "com.example.copy")
         XCTAssertFalse(Uninstaller.allowed(elsewhere, isApp: true))
         XCTAssertFalse(Uninstaller.allowed(URL(fileURLWithPath: "/Applications/Safari.app"), isApp: true), "系统保护的应用")
         XCTAssertFalse(Uninstaller.allowed(home.appendingPathComponent("Library/Keychains/x"), isApp: false))
+    }
+
+    func testListAppsFindsNestedLinkedAndLooseApps() throws {
+        try app("Applications/Vendor/Suite/Core/Big.app", bundleID: "com.example.big")
+        try app("Applications/Vendor/Suite/Core/Uninstall Big.app", bundleID: "com.example.big.uninstaller")
+        try app("Desktop/Loose.app", bundleID: "com.example.loose")
+        try app("Downloads/Thing-1.0/Thing.app", bundleID: "com.example.thing")
+        try app("Downloads/build/Built.app", bundleID: "com.example.built")
+        try fm.createSymbolicLink(at: home.appendingPathComponent("Applications/Big Link"),
+                                  withDestinationURL: home.appendingPathComponent("Applications/Vendor/Suite/Core/Big.app"))
+        let ids = Set(Uninstaller.listApps().map(\.bundleID))
+        XCTAssertTrue(ids.isSuperset(of: ["com.example.big", "com.example.loose", "com.example.thing"]))
+        XCTAssertFalse(ids.contains("com.example.big.uninstaller"), "子文件夹里的卸载程序不单独列出")
+        XCTAssertFalse(ids.contains("com.example.built"), "编译文件夹里的不算装好的")
+        XCTAssertEqual(Uninstaller.listApps().filter { $0.bundleID == "com.example.big" }.count, 1, "替身和原应用只列一次")
+        XCTAssertEqual(Uninstaller.listApps().first { $0.bundleID == "com.example.loose" }?.place, L("桌面"))
     }
 
     func testUninstallMovesToTrashAndReturnsLocation() throws {

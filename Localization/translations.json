@@ -87,6 +87,17 @@
   "pt": "%@ processos",
   "ru": "Процессов: %@"
  },
+ "%@ 份": {
+  "en": "%@ copies",
+  "zh-Hant": "%@ 份",
+  "ja": "%@ 個",
+  "ko": "%@개",
+  "de": "%@ Kopien",
+  "fr": "%@ copies",
+  "es": "%@ copias",
+  "pt": "%@ cópias",
+  "ru": "копий: %@"
+ },
  "%@ 份，每份 %@": {
   "en": "%@ copies, %@ each",
   "zh-Hant": "%@ 份，每份 %@",
@@ -791,6 +802,17 @@
   "pt": "Usado hoje",
   "ru": "Открывалась сегодня"
  },
+ "份多余的": {
+  "en": "extra copies",
+  "zh-Hant": "份多餘的",
+  "ja": "個の余分なコピー",
+  "ko": "개의 여분 사본",
+  "de": "überzählige Kopien",
+  "fr": "copies en trop",
+  "es": "copias de más",
+  "pt": "cópias a mais",
+  "ru": "лишних копий"
+ },
  "会找出它在资源库里留下的设置、缓存和数据，一起移到废纸篓": {
   "en": "Its settings, caches and data left in the Library folder will be found and moved to the Trash with it",
   "zh-Hant": "會找出它在「資料庫」裡留下的設定、快取和資料，一起移到垃圾桶",
@@ -1110,6 +1132,17 @@
   "pt": "Pronto",
   "ru": "Готово"
  },
+ "删掉多余的": {
+  "en": "Remove Extras",
+  "zh-Hant": "刪掉多餘的",
+  "ja": "余分なものを削除",
+  "ko": "여분 삭제",
+  "de": "Überzählige entfernen",
+  "fr": "Supprimer les copies en trop",
+  "es": "Eliminar las sobrantes",
+  "pt": "Remover as extras",
+  "ru": "Удалить лишние"
+ },
  "删除「%@」的启动项？": {
   "en": "Delete the startup item for “%@”?",
   "zh-Hant": "要刪除「%@」的啟動項目嗎？",
@@ -1396,6 +1429,28 @@
   "pt": "Libera %@",
   "ru": "Можно освободить %@"
  },
+ "同一个应用放在了好几个地方，例如桌面或「下载」里还有一份、开发项目编译出来的、旧版本没删。": {
+  "en": "The same app is in several places, for example another copy on the Desktop or in Downloads, one built by a development project, or an old version that was never removed.",
+  "zh-Hant": "同一個應用程式放在了好幾個地方，例如桌面或「下載項目」裡還有一份、開發專案編譯出來的、舊版本沒刪。",
+  "ja": "同じアプリが複数の場所にあります。たとえばデスクトップや「ダウンロード」にもう1つある、開発プロジェクトでビルドされたもの、削除していない古いバージョンなど。",
+  "ko": "같은 앱이 여러 곳에 있습니다. 예: 데스크탑이나 다운로드에 또 하나, 개발 프로젝트에서 빌드된 것, 지우지 않은 이전 버전.",
+  "de": "Dieselbe App liegt an mehreren Orten, z. B. eine weitere Kopie auf dem Schreibtisch oder in Downloads, ein Build aus einem Entwicklungsprojekt oder eine alte Version.",
+  "fr": "La même app se trouve à plusieurs endroits : une autre copie sur le Bureau ou dans Téléchargements, un build de projet de développement, ou une ancienne version jamais supprimée.",
+  "es": "La misma app está en varios lugares: otra copia en el Escritorio o en Descargas, una compilada por un proyecto de desarrollo o una versión antigua que no se eliminó.",
+  "pt": "O mesmo app está em vários lugares: outra cópia na Mesa ou em Downloads, um build de projeto de desenvolvimento ou uma versão antiga que não foi removida.",
+  "ru": "Одно и то же приложение лежит в нескольких местах: ещё одна копия на рабочем столе или в «Загрузках», сборка из проекта разработки или старая версия, которую не удалили."
+ },
+ "同一个应用有好几份，启动台里就会出现好几个一样的图标": {
+  "en": "When an app has several copies, the same icon shows up several times in Launchpad",
+  "zh-Hant": "同一個應用程式有好幾份，啟動台裡就會出現好幾個一樣的圖像",
+  "ja": "同じアプリが複数あると、Launchpad に同じアイコンがいくつも表示されます",
+  "ko": "같은 앱이 여러 개 있으면 Launchpad에 같은 아이콘이 여러 번 나타납니다",
+  "de": "Gibt es eine App mehrfach, erscheint dasselbe Symbol mehrmals im Launchpad",
+  "fr": "Quand une app existe en plusieurs copies, la même icône apparaît plusieurs fois dans Launchpad",
+  "es": "Si una app tiene varias copias, el mismo icono aparece varias veces en Launchpad",
+  "pt": "Quando um app tem várias cópias, o mesmo ícone aparece várias vezes no Launchpad",
+  "ru": "Если у приложения несколько копий, одна и та же иконка появляется в Launchpad несколько раз"
+ },
  "同一个应用的多个进程合在一起算 · 系统进程不显示": {
   "en": "Processes of the same app are combined · System processes are hidden",
   "zh-Hant": "同一個 App 的多個處理程序合併計算 · 不顯示系統處理程序",
@@ -1472,6 +1527,17 @@
   "es": "Aspecto",
   "pt": "Aparência",
   "ru": "Оформление"
+ },
+ "多余的移到废纸篓，启动台里也不再显示。应用的设置和数据不受影响。": {
+  "en": "Extra copies go to the Trash and disappear from Launchpad. App settings and data are not touched.",
+  "zh-Hant": "多餘的移到垃圾桶，啟動台裡也不再顯示。應用程式的設定和資料不受影響。",
+  "ja": "余分なものはゴミ箱に移り、Launchpad にも表示されなくなります。設定やデータには影響しません。",
+  "ko": "여분은 휴지통으로 옮겨지고 Launchpad에서도 사라집니다. 앱 설정과 데이터는 그대로입니다.",
+  "de": "Überzählige Kopien kommen in den Papierkorb und verschwinden aus dem Launchpad. Einstellungen und Daten bleiben unberührt.",
+  "fr": "Les copies en trop vont à la corbeille et disparaissent de Launchpad. Les réglages et données ne sont pas touchés.",
+  "es": "Las copias sobrantes van a la papelera y desaparecen de Launchpad. Los ajustes y datos no cambian.",
+  "pt": "As cópias extras vão para o lixo e somem do Launchpad. Os ajustes e dados não são alterados.",
+  "ru": "Лишние копии попадают в корзину и исчезают из Launchpad. Настройки и данные не затрагиваются."
  },
  "夜间模式": {
   "en": "Dark",
@@ -1682,6 +1748,17 @@
   "pt": "%@ arquivos duplicados movidos para o Lixo (%@)",
   "ru": "Дубликаты перемещены в Корзину: %@ шт., %@"
  },
+ "已把 %@ 份重复的应用移到废纸篓，%@": {
+  "en": "Moved %@ duplicate app copies to the Trash, %@",
+  "zh-Hant": "已把 %@ 份重複的應用程式移到垃圾桶，%@",
+  "ja": "%@ 個の重複したアプリをゴミ箱に移動しました（%@）",
+  "ko": "중복된 앱 %@개를 휴지통으로 옮겼습니다, %@",
+  "de": "%@ doppelte App-Kopien in den Papierkorb gelegt, %@",
+  "fr": "%@ copies d’apps en double placées dans la corbeille, %@",
+  "es": "%@ copias de apps duplicadas movidas a la papelera, %@",
+  "pt": "%@ cópias de apps duplicados movidas para o lixo, %@",
+  "ru": "В корзину перемещено копий приложений: %@, %@"
+ },
  "已把「%@」的启动项移到废纸篓": {
   "en": "Moved the startup item for “%@” to the Trash",
   "zh-Hant": "已將「%@」的啟動項目移到垃圾桶",
@@ -1791,6 +1868,17 @@
   "es": "%@ seleccionados · %@",
   "pt": "%@ selecionados · %@",
   "ru": "Выбрано: %@ · %@"
+ },
+ "已选 %@ 份 · %@": {
+  "en": "%@ copies selected · %@",
+  "zh-Hant": "已選 %@ 份 · %@",
+  "ja": "%@ 個選択 · %@",
+  "ko": "%@개 선택됨 · %@",
+  "de": "%@ Kopien ausgewählt · %@",
+  "fr": "%@ copies sélectionnées · %@",
+  "es": "%@ copias seleccionadas · %@",
+  "pt": "%@ cópias selecionadas · %@",
+  "ru": "Выбрано копий: %@ · %@"
  },
  "已选 %@ 项": {
   "en": "%@ selected",
@@ -2166,6 +2254,17 @@
   "pt": "Encontre arquivos grandes na sua pasta pessoal",
   "ru": "Поиск больших файлов в Вашей папке пользователя"
  },
+ "把 %@ 份多余的应用移到废纸篓？": {
+  "en": "Move %@ extra app copies to the Trash?",
+  "zh-Hant": "把 %@ 份多餘的應用程式移到垃圾桶？",
+  "ja": "%@ 個の余分なアプリをゴミ箱に移動しますか？",
+  "ko": "여분의 앱 사본 %@개를 휴지통으로 옮길까요?",
+  "de": "%@ überzählige App-Kopien in den Papierkorb legen?",
+  "fr": "Placer %@ copies d’apps en trop dans la corbeille ?",
+  "es": "¿Mover %@ copias de apps sobrantes a la papelera?",
+  "pt": "Mover %@ cópias extras de apps para o lixo?",
+  "ru": "Переместить лишние копии приложений (%@) в корзину?"
+ },
  "把「%@」移到废纸篓？": {
   "en": "Move “%@” to the Trash?",
   "zh-Hant": "要將「%@」移到垃圾桶嗎？",
@@ -2430,6 +2529,17 @@
   "pt": "Detalhes",
   "ru": "Подробнее"
  },
+ "桌面": {
+  "en": "Desktop",
+  "zh-Hant": "桌面",
+  "ja": "デスクトップ",
+  "ko": "데스크탑",
+  "de": "Schreibtisch",
+  "fr": "Bureau",
+  "es": "Escritorio",
+  "pt": "Mesa",
+  "ru": "Рабочий стол"
+ },
  "概览": {
   "en": "Overview",
   "zh-Hant": "概覽",
@@ -2617,6 +2727,39 @@
   "pt": "Normal",
   "ru": "Нормальная"
  },
+ "每个应用至少要留下一份": {
+  "en": "Keep at least one copy of each app",
+  "zh-Hant": "每個應用程式至少要留下一份",
+  "ja": "各アプリに少なくとも1つは残してください",
+  "ko": "앱마다 최소 하나는 남겨야 합니다",
+  "de": "Behalte von jeder App mindestens eine Kopie",
+  "fr": "Conservez au moins une copie de chaque app",
+  "es": "Conserva al menos una copia de cada app",
+  "pt": "Mantenha pelo menos uma cópia de cada app",
+  "ru": "Оставьте хотя бы одну копию каждого приложения"
+ },
+ "每个应用都会留下一份，应用的设置和数据不受影响。需要时可以撤销。": {
+  "en": "One copy of each app is kept, and app settings and data are not touched. You can undo this.",
+  "zh-Hant": "每個應用程式都會留下一份，應用程式的設定和資料不受影響。需要時可以復原。",
+  "ja": "各アプリは1つずつ残り、設定やデータには影響しません。あとで取り消せます。",
+  "ko": "앱마다 하나씩 남고, 앱 설정과 데이터는 그대로입니다. 필요하면 실행 취소할 수 있습니다.",
+  "de": "Von jeder App bleibt eine Kopie, Einstellungen und Daten bleiben unberührt. Du kannst das rückgängig machen.",
+  "fr": "Une copie de chaque app est conservée ; les réglages et données ne sont pas touchés. Vous pouvez annuler.",
+  "es": "Se conserva una copia de cada app y sus ajustes y datos no cambian. Puedes deshacerlo.",
+  "pt": "Uma cópia de cada app é mantida e os ajustes e dados não são alterados. Você pode desfazer.",
+  "ru": "У каждого приложения останется одна копия, настройки и данные не затрагиваются. Это можно отменить."
+ },
+ "每个应用默认留下一份：正在运行的、「应用程序」里的、版本最新的优先。": {
+  "en": "By default one copy of each app is kept: the running one first, then the one in Applications, then the newest version.",
+  "zh-Hant": "每個應用程式預設留下一份：正在執行的、「應用程式」裡的、版本最新的優先。",
+  "ja": "各アプリは標準で1つ残します。実行中のもの、「アプリケーション」内のもの、最新バージョンの順に優先します。",
+  "ko": "앱마다 기본으로 하나를 남깁니다: 실행 중인 것, 응용 프로그램 폴더에 있는 것, 최신 버전 순으로 우선합니다.",
+  "de": "Standardmäßig bleibt eine Kopie: zuerst die laufende, dann die in „Programme“, dann die neueste Version.",
+  "fr": "Par défaut, une copie est conservée : d’abord celle en cours d’exécution, puis celle dans Applications, puis la plus récente.",
+  "es": "De forma predeterminada se conserva una copia: primero la que está abierta, luego la de Aplicaciones y luego la versión más reciente.",
+  "pt": "Por padrão uma cópia é mantida: primeiro a que está aberta, depois a de Aplicativos e depois a versão mais recente.",
+  "ru": "По умолчанию остаётся одна копия: сначала запущенная, затем из «Программ», затем самая новая версия."
+ },
  "每组只留一份": {
   "en": "Keep One per Group",
   "zh-Hant": "每組只留一份",
@@ -2748,6 +2891,17 @@
   "es": "Sin permiso (puede que haga falta Acceso total al disco o que el archivo esté protegido por el sistema)",
   "pt": "Sem permissão (pode ser necessário Acesso Total ao Disco, ou o arquivo é protegido pelo sistema)",
   "ru": "Нет доступа (возможно, нужен полный доступ к диску или файл защищён системой)"
+ },
+ "没有重复的应用": {
+  "en": "No duplicate apps",
+  "zh-Hant": "沒有重複的應用程式",
+  "ja": "重複したアプリはありません",
+  "ko": "중복된 앱이 없습니다",
+  "de": "Keine doppelten Apps",
+  "fr": "Aucune app en double",
+  "es": "No hay apps duplicadas",
+  "pt": "Nenhum app duplicado",
+  "ru": "Дубликатов приложений нет"
  },
  "没能删除「%@」": {
   "en": "Couldn’t delete “%@”",
@@ -2946,6 +3100,17 @@
   "es": "Iniciado por %@",
   "pt": "Iniciado por %@",
   "ru": "Запущено: %@"
+ },
+ "留下": {
+  "en": "Keep",
+  "zh-Hant": "留下",
+  "ja": "残す",
+  "ko": "유지",
+  "de": "Behalten",
+  "fr": "Conserver",
+  "es": "Conservar",
+  "pt": "Manter",
+  "ru": "Оставить"
  },
  "登录或开机时自动运行的后台程序。关掉不用的，登录更快，也更省内存。": {
   "en": "Background apps that run at login or startup. Turn off the ones you don’t need for faster logins and less memory use.",
@@ -3398,6 +3563,17 @@
   "pt": "Você ainda não limpou nada",
   "ru": "Очистка еще не выполнялась"
  },
+ "这一份正在运行，先退出它": {
+  "en": "This copy is running. Quit it first.",
+  "zh-Hant": "這一份正在執行，先結束它",
+  "ja": "このコピーは実行中です。先に終了してください",
+  "ko": "이 사본은 실행 중입니다. 먼저 종료하세요",
+  "de": "Diese Kopie läuft gerade. Beende sie zuerst.",
+  "fr": "Cette copie est en cours d’exécution. Quittez-la d’abord.",
+  "es": "Esta copia se está ejecutando. Ciérrala primero.",
+  "pt": "Esta cópia está em execução. Feche-a primeiro.",
+  "ru": "Эта копия запущена. Сначала закройте её."
+ },
  "这些是你自己下载的文件，默认都不勾选，请看清楚再选。删除的文件会移到废纸篓。": {
   "en": "These are files you downloaded yourself, so none are selected by default — check carefully before selecting. Deleted files go to the Trash.",
   "zh-Hant": "這些是你自己下載的檔案，預設都不勾選，請看清楚再選。刪除的檔案會移到垃圾桶。",
@@ -3408,6 +3584,17 @@
   "es": "Son archivos que descargaste tú, así que no se seleccionan por omisión; revísalos bien. Los archivos eliminados irán a la Papelera.",
   "pt": "São arquivos que você baixou, por isso não vêm selecionados; confira bem antes. Os arquivos apagados vão para o Lixo.",
   "ru": "Это файлы, которые Вы загрузили сами, поэтому они не выбраны; проверьте их внимательно. Удаленные файлы попадут в Корзину."
+ },
+ "这台电脑上还有另一份同样的应用，它们共用下面这些文件，所以默认不勾选。": {
+  "en": "There is another copy of this app on this Mac. Both use the files below, so they are not selected by default.",
+  "zh-Hant": "這台電腦上還有另一份同樣的應用程式，它們共用下面這些檔案，所以預設不勾選。",
+  "ja": "この Mac には同じアプリがもう1つあります。下のファイルは両方で使われるため、標準では選択されていません。",
+  "ko": "이 Mac에 같은 앱이 하나 더 있습니다. 아래 파일을 함께 쓰므로 기본으로 선택되지 않습니다.",
+  "de": "Auf diesem Mac gibt es eine weitere Kopie dieser App. Beide nutzen die Dateien unten, daher sind sie nicht ausgewählt.",
+  "fr": "Il existe une autre copie de cette app sur ce Mac. Les deux utilisent les fichiers ci-dessous, ils ne sont donc pas sélectionnés.",
+  "es": "Hay otra copia de esta app en este Mac. Ambas usan los archivos de abajo, así que no están seleccionados.",
+  "pt": "Há outra cópia deste app neste Mac. As duas usam os arquivos abaixo, por isso eles não estão selecionados.",
+  "ru": "На этом Mac есть ещё одна копия приложения. Обе используют файлы ниже, поэтому они не выбраны."
  },
  "这是「%@」启动的后台程序（%@ 个进程）。结束后「%@」里正在用的功能会停止（例如已加载的模型）。可以腾出约 %@。": {
   "en": "This is a background process started by “%@” (%@ processes). Ending it stops features in use in “%@” (such as loaded models). This frees up about %@.",
@@ -3508,6 +3695,17 @@
   "pt": "Selecione um app à esquerda",
   "ru": "Выберите программу слева"
  },
+ "重复": {
+  "en": "Duplicates",
+  "zh-Hant": "重複",
+  "ja": "重複",
+  "ko": "중복",
+  "de": "Doppelte",
+  "fr": "Doublons",
+  "es": "Duplicadas",
+  "pt": "Duplicados",
+  "ru": "Дубли"
+ },
  "重复文件": {
   "en": "Duplicate Files",
   "zh-Hant": "重複的檔案",
@@ -3518,6 +3716,17 @@
   "es": "Archivos duplicados",
   "pt": "Arquivos duplicados",
   "ru": "Дубликаты файлов"
+ },
+ "重复的应用": {
+  "en": "Duplicate Apps",
+  "zh-Hant": "重複的應用程式",
+  "ja": "重複したアプリ",
+  "ko": "중복된 앱",
+  "de": "Doppelte Apps",
+  "fr": "Apps en double",
+  "es": "Apps duplicadas",
+  "pt": "Apps duplicados",
+  "ru": "Дубликаты приложений"
  },
  "重复项": {
   "en": "Duplicates",
@@ -3617,6 +3826,17 @@
   "es": "Proyectos",
   "pt": "Projetos",
   "ru": "Проекты"
+ },
+ "项目编译出来的": {
+  "en": "Project build",
+  "zh-Hant": "專案編譯出來的",
+  "ja": "プロジェクトのビルド",
+  "ko": "프로젝트 빌드",
+  "de": "Projekt-Build",
+  "fr": "Build de projet",
+  "es": "Compilación de proyecto",
+  "pt": "Build de projeto",
+  "ru": "Сборка проекта"
  },
  "项目里的 node_modules、.venv、target、build 等文件夹，需要时能重新安装、重新编译": {
   "en": "Folders like node_modules, .venv, target and build in your projects. They can be reinstalled or rebuilt when needed",

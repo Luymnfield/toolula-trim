@@ -21,7 +21,8 @@ It scans first and shows you everything; nothing is removed until you confirm. I
 - **Space map**: a treemap showing what takes up your disk; click into folders level by level
 - **Duplicate files**: compares size first, then full content (SHA-256); at least one copy per group is always kept; files inside dev projects are unchecked by default
 - **Startup items**: lists background programs that run at login / startup, with an on/off switch; items whose program no longer exists can be removed
-- **Uninstall apps**: moves the app together with its settings, caches and data to the Trash; also finds leftovers of apps that were already deleted
+- **Uninstall apps**: moves the app together with its settings, caches and data to the Trash; also finds leftovers of apps that were already deleted. Apps in subfolders of Applications, on the Desktop and in Downloads are listed too
+- **Duplicate apps**: finds apps that exist in several places (another copy on the Desktop, old versions, apps built by development projects), which is why Launchpad shows the same icon more than once; keeps one copy of each and moves the rest to the Trash
 - **Memory**: memory pressure, where memory goes, and the apps using the most (can be quit)
 - **Undo**: every clean-up and uninstall can be put back; anything that couldn't be handled is listed with the reason
 - **10 languages**: follows the system language or choose one in Settings; switches instantly

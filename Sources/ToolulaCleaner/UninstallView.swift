@@ -13,6 +13,7 @@ struct UninstallView: View {
                 switch un.tab {
                 case .apps:
                     if let app = un.selected { AppDetail(app: app).id(app.id) } else { placeholder }
+                case .copies: CopiesPane()
                 case .orphans: OrphanPane()
                 }
             }
@@ -34,6 +35,7 @@ struct UninstallView: View {
         VStack(spacing: 0) {
             Picker("", selection: $un.tab) {
                 Text(L("已安装 %@", "\(un.apps.count)")).tag(UninstallStore.Tab.apps)
+                Text(L("重复")).tag(UninstallStore.Tab.copies)
                 Text(L("已删除应用的残留")).tag(UninstallStore.Tab.orphans)
             }
             .pickerStyle(.segmented).labelsHidden()
@@ -91,6 +93,15 @@ struct UninstallView: View {
                 .font(.caption).foregroundStyle(.secondary)
                 .padding(.horizontal, 14).padding(.vertical, 8)
                 .overlay(alignment: .top) { Divider() }
+            } else if un.tab == .copies {
+                VStack(alignment: .leading, spacing: 10) {
+                    Label(L("同一个应用放在了好几个地方，例如桌面或「下载」里还有一份、开发项目编译出来的、旧版本没删。"), systemImage: "info.circle")
+                    Label(L("每个应用默认留下一份：正在运行的、「应用程序」里的、版本最新的优先。"), systemImage: "checkmark.shield")
+                    Label(L("多余的移到废纸篓，启动台里也不再显示。应用的设置和数据不受影响。"), systemImage: "square.grid.3x3")
+                }
+                .font(.callout).foregroundStyle(.secondary)
+                .padding(16)
+                Spacer()
             } else {
                 VStack(alignment: .leading, spacing: 10) {
                     Label(L("应用拖进废纸篓删掉后，它的设置、缓存和数据还会留在资源库里。"), systemImage: "info.circle")
@@ -142,6 +153,11 @@ struct AppRow: View, Equatable {
     }
 
     var usedText: String {
+        guard let place = app.place else { return lastUsedText }
+        return place + " · " + lastUsedText
+    }
+
+    var lastUsedText: String {
         guard let d = app.lastUsed else { return L("没有使用记录") }
         let days = Int(Date().timeIntervalSince(d) / 86400)
         switch days {
@@ -165,6 +181,12 @@ struct AppDetail: View {
             Divider()
             ScrollView {
                 LazyVStack(spacing: 2) {
+                    if un.apps.contains(where: { $0.bundleID == app.bundleID && $0.id != app.id }) {
+                        Label(L("这台电脑上还有另一份同样的应用，它们共用下面这些文件，所以默认不勾选。"), systemImage: "square.on.square")
+                            .font(.callout).foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 12).padding(.bottom, 6)
+                    }
                     if un.leftovers.contains(where: { $0.detail.hasPrefix(L("应用数据")) || $0.detail.hasPrefix(L("沙盒数据")) }) {
                         Label(L("「应用数据」「沙盒数据」里可能有你的文档、书签或登录信息。以后还想用这些数据，就取消勾选。"),
                               systemImage: "info.circle")

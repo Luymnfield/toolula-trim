@@ -12,6 +12,14 @@ struct AppEntry: Identifiable, Hashable, Sendable {
     let isAppStore: Bool
     var size: Int64?
     var lastUsed: Date?
+
+    /// 不在「应用程序」里的应用, 显示它在哪 (桌面 / 下载)
+    var place: String? {
+        let p = url.path
+        if p.hasPrefix(Scanner.u("Desktop").path + "/") { return L("桌面") }
+        if p.hasPrefix(Scanner.u("Downloads").path + "/") { return L("下载") }
+        return nil
+    }
 }
 
 /// 应用的「残留文件」放在 ~/Library 下的这些地方 (文件夹, 显示名)
@@ -77,18 +85,44 @@ enum LeftoverPlace {
 
 enum Uninstaller {
     static var appDirs: [URL] { [URL(fileURLWithPath: "/Applications"), Scanner.u("Applications")] }
+    /// 有人直接把应用放在桌面或「下载」里用 (没拖进「应用程序」), 也列出来
+    static var looseDirs: [URL] { [Scanner.u("Desktop"), Scanner.u("Downloads")] }
+    /// 应用可以在这些文件夹里多深 (「应用程序」里有 Adobe 那种 文件夹/文件夹/xxx.app 的)
+    static func searchRoots() -> [(URL, Int)] { appDirs.map { ($0, 4) } + looseDirs.map { ($0, 2) } }
 
     // MARK: 列出应用
 
-    /// 列出 /Applications 和 ~/Applications (含一层子文件夹, 如 Utilities、Adobe xxx) 里能卸载的应用
+    /// 列出能卸载的应用: 「应用程序」和 ~/Applications 里 (含子文件夹, 如 Utilities、Adobe xxx),
+    /// 以及桌面和「下载」里 (含一层子文件夹, 例如解压出来的 Thock-1.24/Thock.app)
     static func listApps() -> [AppEntry] {
         var urls: [URL] = []
-        for dir in appDirs {
+        var seen = Set<String>()
+        func add(_ u: URL) {
+            // 用真实路径比较 (替身和原应用、/var 和 /private/var 是同一个)
+            let key = realpath(u.path, nil).map { p in defer { free(p) }; return String(cString: p) } ?? Safety.normalized(u.path)
+            if seen.insert(key).inserted { urls.append(u) }
+        }
+        func walk(_ dir: URL, _ depth: Int, _ maxDepth: Int, inApps: Bool) {
             for c in Scanner.children(dir) {
-                if c.pathExtension == "app" { urls.append(c) }
-                else if isDir(c) { urls += Scanner.children(c).filter { $0.pathExtension == "app" } }
+                let name = c.lastPathComponent
+                if name.hasPrefix(".") { continue }
+                if isLink(c) {
+                    // 「应用程序」里指向别处应用的替身 (例如 Adobe Creative Cloud → Utilities/…/Creative Cloud.app):
+                    // 列出它指向的那个应用. 指向系统应用的 (Safari) 下面会被排除
+                    guard inApps, let r = realpath(c.path, nil) else { continue }
+                    let t = URL(fileURLWithPath: String(cString: r))
+                    free(r)
+                    guard t.pathExtension == "app",
+                          !t.path.hasPrefix("/System/"), !isHelperName(t) else { continue }
+                    add(t)
+                } else if c.pathExtension == "app" {
+                    if depth == 1 || !isHelperName(c) { add(c) }
+                } else if depth < maxDepth, isDir(c), !skipFolders.contains(name) {
+                    walk(c, depth + 1, maxDepth, inApps: inApps)
+                }
             }
         }
+        for (dir, maxDepth) in searchRoots() { walk(dir, 1, maxDepth, inApps: appDirs.contains(dir)) }
         let me = Bundle.main.bundleIdentifier ?? "com.toolula.cleaner"
         var out = [AppEntry?](repeating: nil, count: urls.count)
         out.withUnsafeMutableBufferPointer { buf in
@@ -106,6 +140,20 @@ enum Uninstaller {
             }
         }
         return out.compactMap { $0 }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    /// 子文件夹里的卸载程序、诊断工具: 不当成单独的应用列出来
+    static func isHelperName(_ u: URL) -> Bool {
+        let n = u.deletingPathExtension().lastPathComponent.lowercased()
+        return ["uninstall", "卸载", "diagnostic", "crash reporter", "updater", "update helper"].contains { n.contains($0) }
+    }
+
+    /// 桌面 / 下载里不往下找的文件夹 (开发项目里编译出来的应用不算「装好的」)
+    static let skipFolders: Set<String> = ["node_modules", "build", "target", "DerivedData", ".build", "dist", "Pods"]
+
+    static func isLink(_ u: URL) -> Bool {
+        var st = stat()
+        return lstat(u.path, &st) == 0 && (st.st_mode & S_IFMT) == S_IFLNK
     }
 
     /// 受系统完整性保护 (SIP) 的应用, 例如 Safari: 不能也不该卸载
@@ -201,9 +249,9 @@ enum Uninstaller {
         let p = Safety.normalized(url.path)
         if isApp {
             guard url.pathExtension == "app", !isSystemProtected(url) else { return false }
-            return appDirs.contains { d in
+            return searchRoots().contains { d, maxDepth in
                 let dp = Safety.normalized(d.path)
-                return p.hasPrefix(dp + "/") && p.split(separator: "/").count <= dp.split(separator: "/").count + 2
+                return p.hasPrefix(dp + "/") && p.split(separator: "/").count <= dp.split(separator: "/").count + maxDepth
             }
         }
         return LeftoverPlace.places.contains { p.hasPrefix(Safety.normalized(LeftoverPlace.root($0.0).path) + "/") }
@@ -217,11 +265,16 @@ enum Uninstaller {
         guard allowed(url, isApp: isApp) else {
             throw NSError(domain: "ToolulaCleaner", code: 1, userInfo: [NSLocalizedDescriptionKey: L("不在允许删除的位置：%@", "\(url.path)")])
         }
+        return try moveToTrash(url, finderFallback: isApp)
+    }
+
+    /// 移到废纸篓 (调用前已经检查过位置). finderFallback: 没有权限时交给访达
+    static func moveToTrash(_ url: URL, finderFallback: Bool) throws -> URL? {
         do {
             var result: NSURL?
             try FileManager.default.trashItem(at: url, resultingItemURL: &result)
             return result as URL?
-        } catch where isApp {
+        } catch where finderFallback {
             let path = url.path.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
             let p = Process()
             p.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
@@ -246,7 +299,7 @@ enum Uninstaller {
 
 @MainActor
 final class UninstallStore: ObservableObject {
-    enum Tab: Hashable { case apps, orphans }
+    enum Tab: Hashable { case apps, copies, orphans }
     enum SortKey: String, CaseIterable, Identifiable {
         case size = "按大小", name = "按名字", lastUsed = "按最近使用"
         var id: String { rawValue }
@@ -273,6 +326,10 @@ final class UninstallStore: ObservableObject {
     @Published var busy = false
     @Published var pendingUninstall: AppEntry?
     @Published var pendingOrphanClean = false
+    @Published var copies: [AppCopyGroup] = []
+    @Published var copiesScanning = false
+    @Published var copiesScanned = false
+    @Published var pendingCopyClean = false
     weak var cleaner: CleanerStore?
     private var observers: [NSObjectProtocol] = []
 
@@ -284,6 +341,7 @@ final class UninstallStore: ObservableObject {
                 guard let self else { return }
                 if !self.apps.isEmpty { self.load() }
                 if self.orphans.scanned { self.orphans = CategoryState(); self.scanOrphans() }
+                if self.copiesScanned { self.scanCopies() }
             }
         })
         let nc = NSWorkspace.shared.notificationCenter
@@ -346,8 +404,11 @@ final class UninstallStore: ObservableObject {
         leftoversLoading = true
         refreshRunning()
         let others = apps.map(\.bundleID)
+        // 电脑上还有另一份同样的应用 (例如桌面一份、「应用程序」一份): 它们共用这些文件, 默认不勾选
+        let hasCopy = apps.contains { $0.bundleID == app.bundleID && $0.id != app.id }
         Task.detached(priority: .userInitiated) {
-            let items = Uninstaller.leftovers(for: app, others: others)
+            let found = Uninstaller.leftovers(for: app, others: others)
+            let items = hasCopy ? found.map { var i = $0; i.selected = false; return i } : found
             await MainActor.run {
                 guard self.selectedID == app.id else { return }
                 self.leftovers = items
